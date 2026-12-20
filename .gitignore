@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+config.json
+next_day_watchlist.json
+watchlist.html
+alerts_*.log
+.DS_Store

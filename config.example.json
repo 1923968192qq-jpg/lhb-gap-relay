@@ -1,0 +1,35 @@
+{
+  "strategy_name": "lhb-gap-relay (no-weekly-trend, public-data edition)",
+  "max_positions": 2,
+  "max_new_per_day": 1,
+  "position_weight": 0.5,
+  "sort_mode": "call_turnover_desc",
+  "exclude_yizi_tzi": false,
+  "filters": {
+    "mainboard_only": true,
+    "allowed_boards": [1, 2],
+    "min_lhb_net_wan": 0.0,
+    "min_mv_yi": 30.0,
+    "max_mv_yi": 100.0,
+    "new_high_window": 250,
+    "min_open_gap_pct": 4.0,
+    "min_call_turnover_pct": 1.0,
+    "min_call_amt_wan": 3000.0
+  },
+  "sell_checkpoints": [
+    "11:00",
+    "11:29",
+    "13:00",
+    "13:30",
+    "14:00",
+    "14:30",
+    "14:45",
+    "14:55"
+  ],
+  "buy_limit_buffer_pct": 1.8,
+  "notification": {
+    "bark_enabled": false,
+    "bark_url": "",
+    "bark_group": "lhb-gap-relay"
+  }
+}

@@ -1,0 +1,72 @@
+# lhb-gap-relay
+
+Zero-dependency, public-data A-share **Dragon-Tiger List (龙虎榜) gap-up relay** screener and real-time call-auction monitor.
+
+- **No local database required** (no `stockdb`, no SQLite/DuckDB). Fetches directly from public EastMoney and Tencent Finance HTTP endpoints.
+- **No weekly trend regime filter** — pure baseline rule set with an optional `exclude_yizi_tzi` toggle for research and comparison.
+- **Pure Python standard library** (`dependencies = []`, Python 3.9+).
+
+[中文文档 (README_ZH.md)](./README_ZH.md)
+
+## Strategy Rules
+
+1. **Universe**: Shanghai / Shenzhen Main Board (`00xxxx` / `60xxxx`), excluding ST / delisting stocks and IPOs within their first 5 trading days.
+2. **Pre-market Filters (T-1 close)**:
+   - On the Dragon-Tiger List (龙虎榜) with **1 or 2 consecutive limit-up closes**.
+   - **F1 (Capital inflow)**: LHB net buy amount `> 0`.
+   - **F4 (Mid-cap float MV)**: `3B ~ 10B RMB` (`30 ~ 100 亿`).
+   - **F6 (No 250-day breakout)**: T-1 close does not break prior 250-day forward-adjusted (`qfq`) high.
+   - Optional: set `"exclude_yizi_tzi": true` in `config.json` to filter out one-word / T-shaped limit-ups.
+3. **09:25 Call Auction Entry (T day)**:
+   - Open condition: `yesterday_high_limit * 1.04 <= day_open < today_high_limit`.
+   - **F3 (Auction strength)**: call auction turnover `>= 1.0%` AND auction amount `>= 30M RMB` (`3000 万`).
+   - Ranking: sort qualifying stocks by **09:25 call auction turnover descending**, pick #1.
+   - Default position sizing: up to 1 new entry per day (`50%`), max 2 concurrent positions (`config.example.json`).
+4. **Exit Checkpoints (T+1 onward)**:
+   - Check at `11:00, 11:29, 13:00, 13:30, 14:00, 14:30, 14:45, 14:55`.
+   - If not sealed at limit-up price -> alert to sell; otherwise keep holding.
+
+## Quick Start
+
+```bash
+cp config.example.json config.json
+
+# 1. Pre-market screener (outputs next_day_watchlist.json and watchlist.html)
+python -m lhb_gap_relay screen
+
+# Optionally target a historical date:
+python -m lhb_gap_relay screen --date 20261218
+
+# 2. Live 09:15~15:00 monitor (add --dry-run to test outside market hours)
+python -m lhb_gap_relay monitor --dry-run
+python -m lhb_gap_relay monitor --hold 000001
+
+# 3. Run unit tests
+python -m unittest discover -s tests -v
+```
+
+## Optional Notification (Bark)
+
+To enable iPhone push alerts, copy `config.example.json` to `config.json` and fill in your own Bark URL:
+
+```json
+"notification": {
+  "bark_enabled": true,
+  "bark_url": "https://api.day.app/YOUR_KEY",
+  "bark_group": "lhb-gap-relay"
+}
+```
+
+Test with:
+
+```bash
+python -m lhb_gap_relay test-bark
+```
+
+## Disclaimer
+
+This repository is for **educational and quantitative research purposes only**. It does **not** constitute investment advice. Public web endpoints may change rate limits or schemas without notice. Trade at your own risk.
+
+## License
+
+[MIT](./LICENSE)
