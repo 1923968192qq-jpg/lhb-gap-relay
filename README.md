@@ -8,6 +8,19 @@ Zero-dependency, public-data A-share **Dragon-Tiger List (龙虎榜) gap-up rela
 
 [中文文档 (README_ZH.md)](./README_ZH.md)
 
+## 2-Year Backtest Performance (2025 – 2026)
+
+![2-Year Backtest Performance](./assets/performance_2y.svg)
+
+| Mode (no weekly trend filter) | Trades | 2Y Win Rate | 2Y Net Return | Max Drawdown | 2025 | 2026 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **F1+F3+F4+F6 · Full-Pos (100%)** | 99 | **63.6%** | **+6,628.9%** (67.3x) | 36.8% | +471.2% (`66.7%`) | +1,074.7% (`60.8%`) |
+| **F1+F3+F4+F6 · Default Half (50%×2)** | 138 | **54.3%** | **+511.7%** (6.1x) | 35.6% | +146.3% (`56.9%`) | +145.2% (`52.1%`) |
+| Defensive (`exclude_yizi_tzi: true`) · Half | 101 | 53.5% | +334.6% (4.3x) | **20.7%** | +108.2% (`53.7%`) | +109.1% (`53.2%`) |
+| Unfiltered Baseline · Full-Pos | 179 | 51.4% | +1,005.1% (11.1x) | 83.9% | +1,804.4% (`56.2%`) | **-54.7%** (`45.2%`) |
+
+> Backtest period: `2025-01-02 ~ 2026-12-17` (454 trading days, 1,018 raw mainboard LHB 1–2B gap-up signals). Realistic costs applied: `0.025%` buy commission, `0.075%` sell commission + stamp duty, `0.2%` slippage per side, limit-down sell lock, and chronological `09:26` buy before `11:00` sell.
+
 ## Strategy Rules
 
 1. **Universe**: Shanghai / Shenzhen Main Board (`00xxxx` / `60xxxx`), excluding ST / delisting stocks and IPOs within their first 5 trading days.
