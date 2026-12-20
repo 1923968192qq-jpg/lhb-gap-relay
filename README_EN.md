@@ -20,6 +20,12 @@ Zero-dependency, public-data A-share **Dragon-Tiger List (龙虎榜) gap-up rela
 
 > Backtest period: `2025-01-02 ~ 2026-12-17` (454 trading days, 1,018 raw mainboard LHB 1–2B gap-up signals). Realistic costs applied: `0.025%` buy commission, `0.075%` sell commission + stamp duty, `0.2%` slippage per side, limit-down sell lock, and chronological `09:26` buy before `11:00` sell.
 
+## Live Output Preview (Pre-market Watchlist)
+
+Running `python -m lhb_gap_relay screen` generates an offline HTML dashboard (`watchlist.html`) showing target open ranges, call-auction thresholds, LHB net inflow, and excluded stock reasons:
+
+![Pre-market Watchlist Dashboard](./assets/watchlist_preview.png)
+
 ## Strategy Rules
 
 1. **Universe**: Shanghai / Shenzhen Main Board (`00xxxx` / `60xxxx`), excluding ST / delisting stocks and IPOs within their first 5 trading days.

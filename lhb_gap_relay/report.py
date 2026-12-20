@@ -39,14 +39,14 @@ def build_html_report(payload: dict, out_path: str) -> None:
             </tr>"""
         )
 
-    wl_body = "".join(wl_rows) or '<tr><td colspan="8" class="empty">No qualifying candidates.</td></tr>'
-    ex_body = "".join(ex_rows) or '<tr><td colspan="5" class="empty">None.</td></tr>'
+    wl_body = "".join(wl_rows) or '<tr><td colspan="8" class="empty">暂无符合条件的候选标的。</td></tr>'
+    ex_body = "".join(ex_rows) or '<tr><td colspan="5" class="empty">无。</td></tr>'
 
     doc = f"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<title>LHB Gap Relay Watchlist ({payload.get('signal_date', '')})</title>
+<title>龙虎榜高开接力 · 盘前候选池 ({payload.get('signal_date', '')})</title>
 <style>
   body {{ font-family: system-ui, "Microsoft YaHei", sans-serif; background: #0f172a; color: #e2e8f0; margin: 0; padding: 24px; }}
   .wrap {{ max-width: 1120px; margin: 0 auto; }}
@@ -66,21 +66,21 @@ def build_html_report(payload: dict, out_path: str) -> None:
 </head>
 <body>
 <div class="wrap">
-  <h1>LHB Gap Relay · Pre-market Watchlist (Public Data Edition)</h1>
-  <div class="meta">Signal Date (T-1): <b>{payload.get('signal_date', '')}</b> | Generated: {payload.get('generated_at', '')}</div>
+  <h1>龙虎榜高开接力 · 盘前候选池看板</h1>
+  <div class="meta">龙虎榜基准日 (T-1)：<b>{payload.get('signal_date', '')}</b> ｜ 生成时间：{payload.get('generated_at', '')} ｜ 纯公开数据源</div>
   <div class="box">
-    <h2>Qualifying Candidates ({len(wl)})</h2>
+    <h2>明日 09:25 重点监控池（共 {len(wl)} 只）</h2>
     <table>
       <thead>
-        <tr><th>#</th><th>Code/Name</th><th>Boards/Form</th><th>T-1 Close</th><th>Open Range (+4%~&lt;Limit)</th><th>Call Auction Threshold</th><th>LHB Net Buy</th><th>Float MV</th></tr>
+        <tr><th>#</th><th>代码/名称</th><th>板数/形态</th><th>昨涨停价</th><th>达标开盘区间 (+4%~&lt;涨停)</th><th>竞价达标门槛 (F3)</th><th>龙虎榜净买 (F1)</th><th>流通市值 (F4)</th></tr>
       </thead>
       <tbody>{wl_body}</tbody>
     </table>
   </div>
   <div class="box">
-    <h2>Excluded 1~2 Board LHB Stocks ({len(ex)})</h2>
+    <h2>已剔除的 1~2 板龙虎榜标的（共 {len(ex)} 只）</h2>
     <table>
-      <thead><tr><th>Code/Name</th><th>Boards/Form</th><th>Float MV</th><th>LHB Net Buy</th><th>Reasons</th></tr></thead>
+      <thead><tr><th>代码/名称</th><th>板数/形态</th><th>流通市值</th><th>龙虎榜净买</th><th>剔除原因</th></tr></thead>
       <tbody>{ex_body}</tbody>
     </table>
   </div>
