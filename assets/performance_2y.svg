@@ -51,38 +51,38 @@
 
   <!-- Header -->
   <rect x="72" y="34" width="10" height="44" rx="5" fill="#00e5ff"/>
-  <text x="96" y="55" fill="#f8fafc" font-size="29" font-weight="800" letter-spacing="0.3">LHB-GAP-RELAY · 2-YEAR BACKTEST PERFORMANCE (2025 – 2026)</text>
-  <text x="96" y="79" fill="#94a3b8" font-size="14" font-weight="500">龙虎榜高开接力 (无周线趋势开源基准版 F1 + F3 + F4 + F6)  |  沪深主板非 ST · 真实税费 + 0.2% 双边滑点 + 跌停锁死</text>
+  <text x="96" y="55" fill="#f8fafc" font-size="29" font-weight="800" letter-spacing="0.5">龙虎榜高开接力 · 近两年回测表现 (2025 – 2026)</text>
+  <text x="96" y="79" fill="#94a3b8" font-size="14" font-weight="500">无周线趋势开源基准版 (F1 + F3 + F4 + F6)  |  沪深主板非 ST · 真实税费 + 0.2% 双边滑点 + 跌停锁死</text>
 
   <!-- Top badge -->
   <rect x="1310" y="38" width="218" height="36" rx="18" fill="rgba(16,245,160,0.12)" stroke="rgba(16,245,160,0.45)" stroke-width="1.2"/>
   <circle cx="1332" cy="56" r="5" fill="#10f5a0"/>
-  <text x="1346" y="61" fill="#6ee7b7" font-size="13" font-weight="700">ZERO-DEP · PUBLIC DATA</text>
+  <text x="1346" y="61" fill="#6ee7b7" font-size="13" font-weight="700">零依赖 · 纯公开数据源</text>
 
   <!-- KPI Cards -->
   <!-- Card 1: Full-Pos Net Return -->
   <rect x="72" y="102" width="346" height="114" rx="16" fill="url(#cardGrad)" stroke="rgba(255,184,48,0.45)" stroke-width="1.4"/>
-  <text x="96" y="130" fill="#cbd5e1" font-size="13" font-weight="600">2Y NET RETURN · FULL-POS (100%)</text>
+  <text x="96" y="130" fill="#cbd5e1" font-size="13" font-weight="600">两年净收益 · 单票全仓 (100%)</text>
   <text x="96" y="176" fill="#ffb830" font-size="40" font-weight="900" filter="url(#glowGold)">+6,628.9%</text>
-  <text x="96" y="201" fill="#94a3b8" font-size="12.5">67.29x  ·  2025: +471.2%  /  2026: +1,074.7%</text>
+  <text x="96" y="201" fill="#94a3b8" font-size="12.5">67.29倍  ·  2025: +471.2%  /  2026: +1,074.7%</text>
 
   <!-- Card 2: Half-Pos Default Return -->
   <rect x="442" y="102" width="346" height="114" rx="16" fill="url(#cardGrad)" stroke="rgba(0,229,255,0.45)" stroke-width="1.4"/>
-  <text x="466" y="130" fill="#cbd5e1" font-size="13" font-weight="600">2Y NET RETURN · DEFAULT HALF (50%×2)</text>
+  <text x="466" y="130" fill="#cbd5e1" font-size="13" font-weight="600">两年净收益 · 默认半仓 (50%×2)</text>
   <text x="466" y="176" fill="#00e5ff" font-size="40" font-weight="900" filter="url(#glowCyan)">+511.7%</text>
-  <text x="466" y="201" fill="#94a3b8" font-size="12.5">6.12x  ·  2025: +146.3%  /  2026: +145.2%</text>
+  <text x="466" y="201" fill="#94a3b8" font-size="12.5">6.12倍  ·  2025: +146.3%  /  2026: +145.2%</text>
 
   <!-- Card 3: Win Rate -->
   <rect x="812" y="102" width="346" height="114" rx="16" fill="url(#cardGrad)" stroke="rgba(16,245,160,0.42)" stroke-width="1.4"/>
-  <text x="836" y="130" fill="#cbd5e1" font-size="13" font-weight="600">2Y WIN RATE (FULL / HALF-POS)</text>
+  <text x="836" y="130" fill="#cbd5e1" font-size="13" font-weight="600">两年胜率 (全仓 / 默认半仓)</text>
   <text x="836" y="176" fill="#10f5a0" font-size="40" font-weight="900">63.6% <tspan font-size="24" fill="#6ee7b7">/ 54.3%</tspan></text>
-  <text x="836" y="201" fill="#94a3b8" font-size="12.5">99 trades (full)  ·  138 trades (half)  ·  vs 44.4% raw</text>
+  <text x="836" y="201" fill="#94a3b8" font-size="12.5">全仓 99 笔  ·  半仓 138 笔  ·  原始基准 44.4%</text>
 
   <!-- Card 4: Drawdown Compression -->
   <rect x="1182" y="102" width="346" height="114" rx="16" fill="url(#cardGrad)" stroke="rgba(255,77,109,0.42)" stroke-width="1.4"/>
-  <text x="1206" y="130" fill="#cbd5e1" font-size="13" font-weight="600">MAX DRAWDOWN VS BASELINE</text>
+  <text x="1206" y="130" fill="#cbd5e1" font-size="13" font-weight="600">最大回撤对比 (半仓 vs 基准全仓)</text>
   <text x="1206" y="176" fill="#f8fafc" font-size="40" font-weight="900">35.6% <tspan font-size="20" fill="#ff4d6d">vs 83.9%</tspan></text>
-  <text x="1206" y="201" fill="#94a3b8" font-size="12.5">Def (No YZ) DD: 20.7%  ·  Full-Pos DD: 36.8%</text>
+  <text x="1206" y="201" fill="#94a3b8" font-size="12.5">防守去一字T回撤: 20.7%  ·  全仓回撤: 36.8%</text>
 
   <!-- Main Left Panel Frame -->
   <rect x="52" y="230" width="1016" height="462" rx="16" fill="rgba(15,23,42,0.56)" stroke="rgba(148,163,184,0.16)" stroke-width="1.2"/>
@@ -114,17 +114,17 @@
   <circle cx="1050.0" cy="425.8" r="4.5" fill="#ff4d6d" stroke="#050811" stroke-width="2"/>
 
   <!-- End badges (placed safely to avoid overlap) -->
-  <rect x="958.0" y="242.5" width="92" height="22" rx="6" fill="rgba(255,184,48,0.22)" stroke="#ffb830" stroke-width="1"/>
-  <text x="1004.0" y="257.5" fill="#fde68a" font-size="11.5" font-weight="800" text-anchor="middle">Full 67.3x</text>
+  <rect x="954.0" y="242.5" width="96" height="22" rx="6" fill="rgba(255,184,48,0.22)" stroke="#ffb830" stroke-width="1"/>
+  <text x="1002.0" y="257.5" fill="#fde68a" font-size="11.5" font-weight="800" text-anchor="middle">全仓 67.3倍</text>
 
   <rect x="946.0" y="446.7" width="92" height="22" rx="6" fill="rgba(0,229,255,0.20)" stroke="#00e5ff" stroke-width="1"/>
-  <text x="992.0" y="461.7" fill="#a5f3fc" font-size="11.5" font-weight="800" text-anchor="middle">Half 6.1x</text>
+  <text x="992.0" y="461.7" fill="#a5f3fc" font-size="11.5" font-weight="800" text-anchor="middle">半仓 6.1倍</text>
 
   <rect x="954.0" y="513.0" width="88" height="20" rx="6" fill="rgba(16,245,160,0.16)" stroke="#10f5a0" stroke-width="0.9"/>
-  <text x="998.0" y="527.0" fill="#a7f3d0" font-size="10.8" font-weight="700" text-anchor="middle">Def 4.3x</text>
+  <text x="998.0" y="527.0" fill="#a7f3d0" font-size="10.8" font-weight="700" text-anchor="middle">防守 4.3倍</text>
 
-  <rect x="950.0" y="397.8" width="94" height="20" rx="6" fill="rgba(255,77,109,0.20)" stroke="#ff4d6d" stroke-width="0.9"/>
-  <text x="997.0" y="411.8" fill="#fecdd3" font-size="10.8" font-weight="700" text-anchor="middle">Base 11.1x*</text>
+  <rect x="946.0" y="397.8" width="98" height="20" rx="6" fill="rgba(255,77,109,0.20)" stroke="#ff4d6d" stroke-width="0.9"/>
+  <text x="995.0" y="411.8" fill="#fecdd3" font-size="10.8" font-weight="700" text-anchor="middle">基准 11.1倍*</text>
 
   <!-- X Axis -->
   <line x1="72" y1="660" x2="1050" y2="660" stroke="#475569" stroke-width="1.2"/>
@@ -132,33 +132,33 @@
 
   <!-- Legend inside top-left of main chart -->
   <rect x="84" y="278" width="318" height="106" rx="10" fill="rgba(5,8,17,0.72)" stroke="rgba(148,163,184,0.2)" stroke-width="1"/>
-  <text x="96" y="297" fill="#cbd5e1" font-size="11" font-weight="700" letter-spacing="0.8">EQUITY CURVE (LOG SCALE · 100K INIT)</text>
+  <text x="96" y="297" fill="#cbd5e1" font-size="11.5" font-weight="700">资金净值曲线（对数坐标 · 初始 10 万元）</text>
   <line x1="96" y1="315" x2="120" y2="315" stroke="#ffb830" stroke-width="3"/>
-  <text x="128" y="319" fill="#e2e8f0" font-size="11.5">F1+F3+F4+F6 · Full-Pos (100%)</text>
+  <text x="128" y="319" fill="#e2e8f0" font-size="11.5">F1+F3+F4+F6 · 单票全仓 (100%)</text>
   <line x1="96" y1="334" x2="120" y2="334" stroke="#00e5ff" stroke-width="3"/>
-  <text x="128" y="338" fill="#e2e8f0" font-size="11.5">F1+F3+F4+F6 · Default Half (50%×2)</text>
+  <text x="128" y="338" fill="#e2e8f0" font-size="11.5">F1+F3+F4+F6 · 默认半仓 (50%×2)</text>
   <line x1="96" y1="353" x2="120" y2="353" stroke="#10f5a0" stroke-width="2.2" stroke-dasharray="5 3"/>
-  <text x="128" y="357" fill="#e2e8f0" font-size="11.5">Defensive (exclude yizi/T-zi) · Half</text>
+  <text x="128" y="357" fill="#e2e8f0" font-size="11.5">防守版 (剔除一字/T字板) · 半仓</text>
   <line x1="96" y1="372" x2="120" y2="372" stroke="#ff4d6d" stroke-width="2" stroke-dasharray="4 3"/>
-  <text x="128" y="376" fill="#fda4af" font-size="11.5">Unfiltered Baseline · Full (-83.9% DD)</text>
+  <text x="128" y="376" fill="#fda4af" font-size="11.5">无筛选基准 · 全仓 (回撤 -83.9%)</text>
 
   <!-- Right Panel: Win Rate Comparison -->
   <rect x="1086" y="230" width="442" height="462" rx="16" fill="rgba(15,23,42,0.56)" stroke="rgba(148,163,184,0.16)" stroke-width="1.2"/>
-  <text x="1108" y="264" fill="#f8fafc" font-size="15" font-weight="800" letter-spacing="0.4">WIN RATE: 2025 vs 2026</text>
-  <text x="1506" y="264" fill="#64748b" font-size="11.5" text-anchor="end">50% baseline</text>
+  <text x="1108" y="264" fill="#f8fafc" font-size="15.5" font-weight="800">分年度胜率对比：2025 vs 2026</text>
+  <text x="1506" y="264" fill="#64748b" font-size="11.5" text-anchor="end">50% 基准线</text>
   <line x1="1324.2" y1="288" x2="1324.2" y2="634" stroke="rgba(226,232,240,0.22)" stroke-width="1" stroke-dasharray="4 4"/>
-  <text x="1108" y="302" fill="#e2e8f0" font-size="13.5" font-weight="700">Full-Pos (100%)</text><text x="1506" y="302" fill="#ffb830" font-size="14" font-weight="800" text-anchor="end">2Y 63.6%</text><text x="1256" y="302" fill="#64748b" font-size="11">99 trades</text><rect x="1108" y="312" width="346" height="14" rx="7" fill="rgba(148,163,184,0.10)"/><rect x="1108" y="312" width="288.3" height="14" rx="7" fill="#ffb830" opacity="0.58"/><text x="1462" y="323" fill="#94a3b8" font-size="11.5" font-weight="600">25: 66.7%</text><rect x="1108" y="332" width="346" height="14" rx="7" fill="rgba(148,163,184,0.10)"/><rect x="1108" y="332" width="262.9" height="14" rx="7" fill="#ffb830" opacity="0.98"/><text x="1462" y="343" fill="#f8fafc" font-size="11.5" font-weight="700">26: 60.8%</text><text x="1108" y="386" fill="#e2e8f0" font-size="13.5" font-weight="700">Half-Pos (50%x2)</text><text x="1506" y="386" fill="#00e5ff" font-size="14" font-weight="800" text-anchor="end">2Y 54.3%</text><text x="1256" y="386" fill="#64748b" font-size="11">138 trades</text><rect x="1108" y="396" width="346" height="14" rx="7" fill="rgba(148,163,184,0.10)"/><rect x="1108" y="396" width="246.2" height="14" rx="7" fill="#00e5ff" opacity="0.58"/><text x="1462" y="407" fill="#94a3b8" font-size="11.5" font-weight="600">25: 56.9%</text><rect x="1108" y="416" width="346" height="14" rx="7" fill="rgba(148,163,184,0.10)"/><rect x="1108" y="416" width="225.1" height="14" rx="7" fill="#00e5ff" opacity="0.98"/><text x="1462" y="427" fill="#f8fafc" font-size="11.5" font-weight="700">26: 52.1%</text><text x="1108" y="470" fill="#e2e8f0" font-size="13.5" font-weight="700">Def Half (No YZ)</text><text x="1506" y="470" fill="#10f5a0" font-size="14" font-weight="800" text-anchor="end">2Y 53.5%</text><text x="1256" y="470" fill="#64748b" font-size="11">101 trades</text><rect x="1108" y="480" width="346" height="14" rx="7" fill="rgba(148,163,184,0.10)"/><rect x="1108" y="480" width="232.3" height="14" rx="7" fill="#10f5a0" opacity="0.58"/><text x="1462" y="491" fill="#94a3b8" font-size="11.5" font-weight="600">25: 53.7%</text><rect x="1108" y="500" width="346" height="14" rx="7" fill="rgba(148,163,184,0.10)"/><rect x="1108" y="500" width="230.1" height="14" rx="7" fill="#10f5a0" opacity="0.98"/><text x="1462" y="511" fill="#f8fafc" font-size="11.5" font-weight="700">26: 53.2%</text><text x="1108" y="554" fill="#e2e8f0" font-size="13.5" font-weight="700">Baseline (No Flt)</text><text x="1506" y="554" fill="#ff4d6d" font-size="14" font-weight="800" text-anchor="end">2Y 51.4%</text><text x="1256" y="554" fill="#64748b" font-size="11">179 trades</text><rect x="1108" y="564" width="346" height="14" rx="7" fill="rgba(148,163,184,0.10)"/><rect x="1108" y="564" width="243.0" height="14" rx="7" fill="#ff4d6d" opacity="0.58"/><text x="1462" y="575" fill="#94a3b8" font-size="11.5" font-weight="600">25: 56.2%</text><rect x="1108" y="584" width="346" height="14" rx="7" fill="rgba(148,163,184,0.10)"/><rect x="1108" y="584" width="195.3" height="14" rx="7" fill="#ff4d6d" opacity="0.98"/><text x="1462" y="595" fill="#f8fafc" font-size="11.5" font-weight="700">26: 45.2%</text>
-  <text x="1108" y="664" fill="#64748b" font-size="10.8">* Unfiltered Baseline lost -54.7% in 2026 (full-pos).</text>
-  <text x="1108" y="680" fill="#64748b" font-size="10.8">  F1+F3+F4+F6 gained +145.2% (half) / +1,074.7% (full) in 2026.</text>
+  <text x="1108" y="302" fill="#e2e8f0" font-size="13.5" font-weight="700">单票全仓 (100%)</text><text x="1506" y="302" fill="#ffb830" font-size="14" font-weight="800" text-anchor="end">两年 63.6%</text><text x="1256" y="302" fill="#64748b" font-size="11">99笔</text><rect x="1108" y="312" width="346" height="14" rx="7" fill="rgba(148,163,184,0.10)"/><rect x="1108" y="312" width="288.3" height="14" rx="7" fill="#ffb830" opacity="0.58"/><text x="1462" y="323" fill="#94a3b8" font-size="11.5" font-weight="600">25: 66.7%</text><rect x="1108" y="332" width="346" height="14" rx="7" fill="rgba(148,163,184,0.10)"/><rect x="1108" y="332" width="262.9" height="14" rx="7" fill="#ffb830" opacity="0.98"/><text x="1462" y="343" fill="#f8fafc" font-size="11.5" font-weight="700">26: 60.8%</text><text x="1108" y="386" fill="#e2e8f0" font-size="13.5" font-weight="700">默认半仓 (50%×2)</text><text x="1506" y="386" fill="#00e5ff" font-size="14" font-weight="800" text-anchor="end">两年 54.3%</text><text x="1256" y="386" fill="#64748b" font-size="11">138笔</text><rect x="1108" y="396" width="346" height="14" rx="7" fill="rgba(148,163,184,0.10)"/><rect x="1108" y="396" width="246.2" height="14" rx="7" fill="#00e5ff" opacity="0.58"/><text x="1462" y="407" fill="#94a3b8" font-size="11.5" font-weight="600">25: 56.9%</text><rect x="1108" y="416" width="346" height="14" rx="7" fill="rgba(148,163,184,0.10)"/><rect x="1108" y="416" width="225.1" height="14" rx="7" fill="#00e5ff" opacity="0.98"/><text x="1462" y="427" fill="#f8fafc" font-size="11.5" font-weight="700">26: 52.1%</text><text x="1108" y="470" fill="#e2e8f0" font-size="13.5" font-weight="700">防守半仓 (去一字T)</text><text x="1506" y="470" fill="#10f5a0" font-size="14" font-weight="800" text-anchor="end">两年 53.5%</text><text x="1256" y="470" fill="#64748b" font-size="11">101笔</text><rect x="1108" y="480" width="346" height="14" rx="7" fill="rgba(148,163,184,0.10)"/><rect x="1108" y="480" width="232.3" height="14" rx="7" fill="#10f5a0" opacity="0.58"/><text x="1462" y="491" fill="#94a3b8" font-size="11.5" font-weight="600">25: 53.7%</text><rect x="1108" y="500" width="346" height="14" rx="7" fill="rgba(148,163,184,0.10)"/><rect x="1108" y="500" width="230.1" height="14" rx="7" fill="#10f5a0" opacity="0.98"/><text x="1462" y="511" fill="#f8fafc" font-size="11.5" font-weight="700">26: 53.2%</text><text x="1108" y="554" fill="#e2e8f0" font-size="13.5" font-weight="700">无筛选基准 (全仓)</text><text x="1506" y="554" fill="#ff4d6d" font-size="14" font-weight="800" text-anchor="end">两年 51.4%</text><text x="1256" y="554" fill="#64748b" font-size="11">179笔</text><rect x="1108" y="564" width="346" height="14" rx="7" fill="rgba(148,163,184,0.10)"/><rect x="1108" y="564" width="243.0" height="14" rx="7" fill="#ff4d6d" opacity="0.58"/><text x="1462" y="575" fill="#94a3b8" font-size="11.5" font-weight="600">25: 56.2%</text><rect x="1108" y="584" width="346" height="14" rx="7" fill="rgba(148,163,184,0.10)"/><rect x="1108" y="584" width="195.3" height="14" rx="7" fill="#ff4d6d" opacity="0.98"/><text x="1462" y="595" fill="#f8fafc" font-size="11.5" font-weight="700">26: 45.2%</text>
+  <text x="1108" y="664" fill="#64748b" font-size="10.8">* 无筛选基准 2026 年单票全仓亏损 -54.7%。</text>
+  <text x="1108" y="680" fill="#64748b" font-size="10.8">  F1+F3+F4+F6 在 2026 年半仓 +145.2% / 全仓 +1,074.7%。</text>
 
   <!-- Bottom Strip: Monthly Returns (Default Half-Pos) -->
   <rect x="52" y="706" width="1476" height="202" rx="16" fill="rgba(15,23,42,0.56)" stroke="rgba(148,163,184,0.16)" stroke-width="1.2"/>
-  <text x="72" y="732" fill="#f8fafc" font-size="13.5" font-weight="800" letter-spacing="0.4">MONTHLY NET RETURN · DEFAULT HALF-POS (50%×2, MAX 1 NEW/DAY)</text>
-  <text x="1508" y="732" fill="#64748b" font-size="11.5" text-anchor="end">16 winning months / 24 months</text>
+  <text x="72" y="732" fill="#f8fafc" font-size="14" font-weight="800">月度净收益分布 · 默认单票半仓（50%×2，每日最多新买 1 只）</text>
+  <text x="1508" y="732" fill="#64748b" font-size="11.5" text-anchor="end">盈利月份：16 / 24 个月</text>
   <line x1="72" y1="810.1" x2="1528" y2="810.1" stroke="rgba(148,163,184,0.34)" stroke-width="1"/>
   <rect x="83.5" y="806.7" width="37.6" height="3.4" rx="4" fill="url(#barPos)"/><text x="102.3" y="800.7" fill="#6ee7b7" font-size="10.0" font-weight="700" text-anchor="middle">+3%</text><text x="102.3" y="896" fill="#64748b" font-size="10" text-anchor="middle">25/01</text><rect x="144.2" y="777.6" width="37.6" height="32.5" rx="4" fill="url(#barPos)"/><text x="163.0" y="771.6" fill="#6ee7b7" font-size="10.0" font-weight="700" text-anchor="middle">+26%</text><text x="163.0" y="896" fill="#64748b" font-size="10" text-anchor="middle">25/02</text><rect x="204.9" y="810.1" width="37.6" height="6.0" rx="4" fill="url(#barNeg)"/><text x="223.7" y="829.1" fill="#fda4af" font-size="10.0" font-weight="700" text-anchor="middle">-5%</text><text x="223.7" y="896" fill="#64748b" font-size="10" text-anchor="middle">25/03</text><rect x="265.5" y="791.8" width="37.6" height="18.3" rx="4" fill="url(#barPos)"/><text x="284.3" y="785.8" fill="#6ee7b7" font-size="10.0" font-weight="700" text-anchor="middle">+14%</text><text x="284.3" y="896" fill="#64748b" font-size="10" text-anchor="middle">25/04</text><rect x="326.2" y="784.9" width="37.6" height="25.2" rx="4" fill="url(#barPos)"/><text x="345.0" y="778.9" fill="#6ee7b7" font-size="10.0" font-weight="700" text-anchor="middle">+20%</text><text x="345.0" y="896" fill="#64748b" font-size="10" text-anchor="middle">25/05</text><rect x="386.9" y="810.1" width="37.6" height="26.9" rx="4" fill="url(#barNeg)"/><text x="405.7" y="850.0" fill="#fda4af" font-size="10.0" font-weight="700" text-anchor="middle">-21%</text><text x="405.7" y="896" fill="#64748b" font-size="10" text-anchor="middle">25/06</text><rect x="447.5" y="799.6" width="37.6" height="10.5" rx="4" fill="url(#barPos)"/><text x="466.3" y="793.6" fill="#6ee7b7" font-size="10.0" font-weight="700" text-anchor="middle">+8%</text><text x="466.3" y="896" fill="#64748b" font-size="10" text-anchor="middle">25/07</text><rect x="508.2" y="774.6" width="37.6" height="35.5" rx="4" fill="url(#barPos)"/><text x="527.0" y="768.6" fill="#6ee7b7" font-size="10.0" font-weight="700" text-anchor="middle">+28%</text><text x="527.0" y="896" fill="#64748b" font-size="10" text-anchor="middle">25/08</text><rect x="568.9" y="795.6" width="37.6" height="14.5" rx="4" fill="url(#barPos)"/><text x="587.7" y="789.6" fill="#6ee7b7" font-size="10.0" font-weight="700" text-anchor="middle">+11%</text><text x="587.7" y="896" fill="#64748b" font-size="10" text-anchor="middle">25/09</text><rect x="629.5" y="792.2" width="37.6" height="17.9" rx="4" fill="url(#barPos)"/><text x="648.3" y="786.2" fill="#6ee7b7" font-size="10.0" font-weight="700" text-anchor="middle">+14%</text><text x="648.3" y="896" fill="#64748b" font-size="10" text-anchor="middle">25/10</text><rect x="690.2" y="810.1" width="37.6" height="3.0" rx="4" fill="url(#barNeg)"/><text x="709.0" y="826.1" fill="#fda4af" font-size="10.0" font-weight="700" text-anchor="middle">-2%</text><text x="709.0" y="896" fill="#64748b" font-size="10" text-anchor="middle">25/11</text><rect x="750.9" y="800.1" width="37.6" height="9.9" rx="4" fill="url(#barPos)"/><text x="769.7" y="794.1" fill="#6ee7b7" font-size="10.0" font-weight="700" text-anchor="middle">+8%</text><text x="769.7" y="896" fill="#64748b" font-size="10" text-anchor="middle">25/12</text><rect x="811.5" y="788.3" width="37.6" height="21.8" rx="4" fill="url(#barPos)"/><text x="830.3" y="782.3" fill="#6ee7b7" font-size="10.0" font-weight="700" text-anchor="middle">+17%</text><text x="830.3" y="896" fill="#64748b" font-size="10" text-anchor="middle">26/01</text><rect x="872.2" y="801.5" width="37.6" height="8.6" rx="4" fill="url(#barPos)"/><text x="891.0" y="795.5" fill="#6ee7b7" font-size="10.0" font-weight="700" text-anchor="middle">+7%</text><text x="891.0" y="896" fill="#64748b" font-size="10" text-anchor="middle">26/02</text><rect x="932.9" y="810.1" width="37.6" height="13.2" rx="4" fill="url(#barNeg)"/><text x="951.7" y="836.3" fill="#fda4af" font-size="10.0" font-weight="700" text-anchor="middle">-10%</text><text x="951.7" y="896" fill="#64748b" font-size="10" text-anchor="middle">26/03</text><rect x="993.5" y="810.1" width="37.6" height="3.0" rx="4" fill="url(#barNeg)"/><text x="1012.3" y="826.1" fill="#fda4af" font-size="10.0" font-weight="700" text-anchor="middle">-2%</text><text x="1012.3" y="896" fill="#64748b" font-size="10" text-anchor="middle">26/04</text><rect x="1054.2" y="810.1" width="37.6" height="3.0" rx="4" fill="url(#barNeg)"/><text x="1073.0" y="826.1" fill="#fda4af" font-size="10.0" font-weight="700" text-anchor="middle">-0.6%</text><text x="1073.0" y="896" fill="#64748b" font-size="10" text-anchor="middle">26/05</text><rect x="1114.9" y="804.6" width="37.6" height="5.4" rx="4" fill="url(#barPos)"/><text x="1133.7" y="798.6" fill="#6ee7b7" font-size="10.0" font-weight="700" text-anchor="middle">+4%</text><text x="1133.7" y="896" fill="#64748b" font-size="10" text-anchor="middle">26/06</text><rect x="1175.5" y="756.5" width="37.6" height="53.6" rx="4" fill="url(#barPos)"/><text x="1194.3" y="750.5" fill="#6ee7b7" font-size="10.0" font-weight="700" text-anchor="middle">+42%</text><text x="1194.3" y="896" fill="#64748b" font-size="10" text-anchor="middle">26/07</text><rect x="1236.2" y="746.2" width="37.6" height="63.8" rx="4" fill="url(#barPos)"/><text x="1255.0" y="740.2" fill="#6ee7b7" font-size="10.0" font-weight="700" text-anchor="middle">+50%</text><text x="1255.0" y="896" fill="#64748b" font-size="10" text-anchor="middle">26/08</text><rect x="1296.9" y="806.6" width="37.6" height="3.5" rx="4" fill="url(#barPos)"/><text x="1315.7" y="800.6" fill="#6ee7b7" font-size="10.0" font-weight="700" text-anchor="middle">+3%</text><text x="1315.7" y="896" fill="#64748b" font-size="10" text-anchor="middle">26/09</text><rect x="1357.5" y="810.1" width="37.6" height="10.2" rx="4" fill="url(#barNeg)"/><text x="1376.3" y="833.2" fill="#fda4af" font-size="10.0" font-weight="700" text-anchor="middle">-8%</text><text x="1376.3" y="896" fill="#64748b" font-size="10" text-anchor="middle">26/10</text><rect x="1418.2" y="810.1" width="37.6" height="3.0" rx="4" fill="url(#barNeg)"/><text x="1437.0" y="826.1" fill="#fda4af" font-size="10.0" font-weight="700" text-anchor="middle">-0.2%</text><text x="1437.0" y="896" fill="#64748b" font-size="10" text-anchor="middle">26/11</text><rect x="1478.9" y="799.6" width="37.6" height="10.5" rx="4" fill="url(#barPos)"/><text x="1497.7" y="793.6" fill="#6ee7b7" font-size="10.0" font-weight="700" text-anchor="middle">+8%</text><text x="1497.7" y="896" fill="#64748b" font-size="10" text-anchor="middle">26/12</text>
 
   <!-- Footer -->
-  <text x="72" y="936" fill="#64748b" font-size="10.8">Data: 2025-01-02 ~ 2026-12-17 (454 trading days, 1,018 raw signals)  |  Costs: 0.025% buy, 0.075% sell, 0.2% slippage/side, limit-down lock  |  Research only, not investment advice.</text>
+  <text x="72" y="936" fill="#64748b" font-size="11">数据区间：2025-01-02 ~ 2026-12-17（454 个交易日，1,018 笔主板龙虎榜 1~2 板高开样本）  |  真实成本：买佣 0.025%、卖佣+印花税 0.075%、双边滑点 0.2%、跌停锁死  |  仅供学习研究，不构成投资建议。</text>
   <text x="1528" y="936" fill="#64748b" font-size="11" font-weight="700" text-anchor="end">github.com/1923968192qq-jpg/lhb-gap-relay</text>
 </svg>

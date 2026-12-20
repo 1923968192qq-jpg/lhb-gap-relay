@@ -1,66 +1,65 @@
-# lhb-gap-relay
+# lhb-gap-relay（龙虎榜高开接力 · 纯公开数据开源版）
 
-Zero-dependency, public-data A-share **Dragon-Tiger List (龙虎榜) gap-up relay** screener and real-time call-auction monitor.
+零第三方依赖、无需本地数据库（不调用 `stockdb`）、**不含周线趋势择时**的 A 股龙虎榜高开接力盘前选股与 09:25 实时竞价盯盘工具。
 
-- **No local database required** (no `stockdb`, no SQLite/DuckDB). Fetches directly from public EastMoney and Tencent Finance HTTP endpoints.
-- **No weekly trend regime filter** — pure baseline rule set with an optional `exclude_yizi_tzi` toggle for research and comparison.
-- **Pure Python standard library** (`dependencies = []`, Python 3.9+).
+- 数据源全部来自**公开网络接口**：东方财富龙虎榜、东方财富前复权/不复权日 K（腾讯财经自动兜底）、腾讯财经实时行情（东方财富兜底）。
+- 纯 Python 标准库实现（Python 3.9+，`pip` 无需额外安装任何包）。
+- 可作为无趋势择时的干净基准版，方便复现、魔改与对比研究。
 
-[中文文档 (README_ZH.md)](./README_ZH.md)
+[English Documentation (README_EN.md)](./README_EN.md)
 
-## 2-Year Backtest Performance (2025 – 2026)
+## 近两年回测表现（2025 – 2026）
 
-![2-Year Backtest Performance](./assets/performance_2y.svg)
+![近两年回测表现](./assets/performance_2y.svg)
 
-| Mode (no weekly trend filter) | Trades | 2Y Win Rate | 2Y Net Return | Max Drawdown | 2025 | 2026 |
+| 策略模式（无周线趋势择时） | 成交笔数 | 两年胜率 | 两年净收益 | 最大回撤 | 2025 年 | 2026 年 |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **F1+F3+F4+F6 · Full-Pos (100%)** | 99 | **63.6%** | **+6,628.9%** (67.3x) | 36.8% | +471.2% (`66.7%`) | +1,074.7% (`60.8%`) |
-| **F1+F3+F4+F6 · Default Half (50%×2)** | 138 | **54.3%** | **+511.7%** (6.1x) | 35.6% | +146.3% (`56.9%`) | +145.2% (`52.1%`) |
-| Defensive (`exclude_yizi_tzi: true`) · Half | 101 | 53.5% | +334.6% (4.3x) | **20.7%** | +108.2% (`53.7%`) | +109.1% (`53.2%`) |
-| Unfiltered Baseline · Full-Pos | 179 | 51.4% | +1,005.1% (11.1x) | 83.9% | +1,804.4% (`56.2%`) | **-54.7%** (`45.2%`) |
+| **F1+F3+F4+F6 · 单票全仓（100%）** | 99 | **63.6%** | **+6,628.9%**（67.3倍） | 36.8% | +471.2%（`66.7%`） | +1,074.7%（`60.8%`） |
+| **F1+F3+F4+F6 · 默认单票半仓（50%×2）** | 138 | **54.3%** | **+511.7%**（6.1倍） | 35.6% | +146.3%（`56.9%`） | +145.2%（`52.1%`） |
+| 防守版（`exclude_yizi_tzi: true`）· 半仓 | 101 | 53.5% | +334.6%（4.3倍） | **20.7%** | +108.2%（`53.7%`） | +109.1%（`53.2%`） |
+| 无筛选基准（Baseline）· 单票全仓 | 179 | 51.4% | +1,005.1%（11.1倍） | 83.9% | +1,804.4%（`56.2%`） | **-54.7%**（`45.2%`） |
 
-> Backtest period: `2025-01-02 ~ 2026-12-17` (454 trading days, 1,018 raw mainboard LHB 1–2B gap-up signals). Realistic costs applied: `0.025%` buy commission, `0.075%` sell commission + stamp duty, `0.2%` slippage per side, limit-down sell lock, and chronological `09:26` buy before `11:00` sell.
+> 回测区间：`2025-01-02 ~ 2026-12-17`（454 个交易日，原始主板龙虎榜 1~2 板高开样本 1,018 笔）。含真实成本：买佣 `0.025%`、卖佣+印花税 `0.075%`、双边滑点 `0.2%`、跌停锁死无法卖出，并严格按 `09:26` 先买、`11:00` 后卖的时间顺序执行。
 
-## Strategy Rules
+## 策略规则
 
-1. **Universe**: Shanghai / Shenzhen Main Board (`00xxxx` / `60xxxx`), excluding ST / delisting stocks and IPOs within their first 5 trading days.
-2. **Pre-market Filters (T-1 close)**:
-   - On the Dragon-Tiger List (龙虎榜) with **1 or 2 consecutive limit-up closes**.
-   - **F1 (Capital inflow)**: LHB net buy amount `> 0`.
-   - **F4 (Mid-cap float MV)**: `3B ~ 10B RMB` (`30 ~ 100 亿`).
-   - **F6 (No 250-day breakout)**: T-1 close does not break prior 250-day forward-adjusted (`qfq`) high.
-   - Optional: set `"exclude_yizi_tzi": true` in `config.json` to filter out one-word / T-shaped limit-ups.
-3. **09:25 Call Auction Entry (T day)**:
-   - Open condition: `yesterday_high_limit * 1.04 <= day_open < today_high_limit`.
-   - **F3 (Auction strength)**: call auction turnover `>= 1.0%` AND auction amount `>= 30M RMB` (`3000 万`).
-   - Ranking: sort qualifying stocks by **09:25 call auction turnover descending**, pick #1.
-   - Default position sizing: up to 1 new entry per day (`50%`), max 2 concurrent positions (`config.example.json`).
-4. **Exit Checkpoints (T+1 onward)**:
-   - Check at `11:00, 11:29, 13:00, 13:30, 14:00, 14:30, 14:45, 14:55`.
-   - If not sealed at limit-up price -> alert to sell; otherwise keep holding.
+1. **选股范围**：沪深主板非 ST 非退市股（`00xxxx` / `60xxxx`），剔除上市前 5 日新股。
+2. **盘前条件（T-1 日收盘后）**：
+   - 登上龙虎榜且为 **1 板或 2 连板**；
+   - **F1**：龙虎榜净买入额 `> 0`；
+   - **F4**：流通市值 `30 亿 ~ 100 亿`；
+   - **F6**：T-1 收盘未突破近 `250` 日前复权最高价；
+   - 可选：在 `config.json` 中设置 `"exclude_yizi_tzi": true` 可剔除昨日一字板/T字板（默认 `false`）。
+3. **09:25 集合竞价条件（T 日）**：
+   - 开盘价满足：`昨涨停价 × 1.04 <= 今日开盘价 < 今日涨停价`；
+   - **F3**：竞价换手率 `>= 1.0%` 且 竞价成交额 `>= 3000 万元`；
+   - 多只达标时，按 **09:25 竞价换手率从高到低** 选取第 1 名（默认每日最多新开 1 只半仓，最多同时持 2 只）。
+4. **卖出检查点（T+1 日起）**：
+   - 在 `11:00 / 11:29 / 13:00 / 13:30 / 14:00 / 14:30 / 14:45 / 14:55` 检查：未封死涨停提醒卖出，封死涨停继续持有。
 
-## Quick Start
+## 快速开始
 
 ```bash
+# 1. 复制配置模板（可选，不复制也可用默认参数直接跑）
 cp config.example.json config.json
 
-# 1. Pre-market screener (outputs next_day_watchlist.json and watchlist.html)
+# 2. 盘前选股（自动生成 next_day_watchlist.json 和 watchlist.html）
 python -m lhb_gap_relay screen
 
-# Optionally target a historical date:
+# 指定历史日期回看
 python -m lhb_gap_relay screen --date 20261218
 
-# 2. Live 09:15~15:00 monitor (add --dry-run to test outside market hours)
+# 3. 盘中 09:15~15:00 实时竞价排序与盯盘（非盘中可加 --dry-run 演练）
 python -m lhb_gap_relay monitor --dry-run
-python -m lhb_gap_relay monitor --hold 000001
+python -m lhb_gap_relay monitor --hold 002642
 
-# 3. Run unit tests
+# 4. 运行单元测试
 python -m unittest discover -s tests -v
 ```
 
-## Optional Notification (Bark)
+## 可选：Bark 手机推送
 
-To enable iPhone push alerts, copy `config.example.json` to `config.json` and fill in your own Bark URL:
+复制 `config.example.json` 为 `config.json`，填入自己的 Bark 地址：
 
 ```json
 "notification": {
@@ -70,16 +69,16 @@ To enable iPhone push alerts, copy `config.example.json` to `config.json` and fi
 }
 ```
 
-Test with:
+测试连通性：
 
 ```bash
 python -m lhb_gap_relay test-bark
 ```
 
-## Disclaimer
+## 免责声明
 
-This repository is for **educational and quantitative research purposes only**. It does **not** constitute investment advice. Public web endpoints may change rate limits or schemas without notice. Trade at your own risk.
+本项目仅用于量化研究与编程学习，**不构成任何投资建议**。公开网络接口可能随时限流或变更字段，请自行承担实盘与合规风险。
 
-## License
+## 开源协议
 
 [MIT](./LICENSE)
