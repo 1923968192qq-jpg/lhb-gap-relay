@@ -9,7 +9,7 @@ Zero-dependency, public-data A-share **Dragon-Tiger List (龙虎榜) gap-up rela
 
 ## 2-Year Backtest Performance (2025 – 2026)
 
-![2-Year Backtest Performance](./assets/performance_2y.svg)
+![2-Year Backtest Performance](./assets/performance_2y_zh.svg)
 
 | Mode | Trades | 2Y Win Rate | 2Y Net Return | Max Drawdown | 2025 | 2026 |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
