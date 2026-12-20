@@ -1,5 +1,5 @@
 {
-  "strategy_name": "lhb-gap-relay (no-weekly-trend, public-data edition)",
+  "strategy_name": "lhb-gap-relay (public-data edition)",
   "max_positions": 2,
   "max_new_per_day": 1,
   "position_weight": 0.5,

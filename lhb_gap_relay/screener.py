@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Pre-market Dragon-Tiger List gap-up relay screener (public online data, NO weekly trend filter).
+Pre-market Dragon-Tiger List gap-up relay screener (public online data).
 
 Core rules:
   - Universe : Shanghai/Shenzhen Main Board non-ST non-delisting (00xxxx / 60xxxx), IPO > 5 days

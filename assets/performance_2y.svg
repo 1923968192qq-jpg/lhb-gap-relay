@@ -52,7 +52,7 @@
   <!-- Header -->
   <rect x="72" y="34" width="10" height="44" rx="5" fill="#00e5ff"/>
   <text x="96" y="55" fill="#f8fafc" font-size="29" font-weight="800" letter-spacing="0.5">龙虎榜高开接力 · 近两年回测表现 (2025 – 2026)</text>
-  <text x="96" y="79" fill="#94a3b8" font-size="14" font-weight="500">无周线趋势开源基准版 (F1 + F3 + F4 + F6)  |  沪深主板非 ST · 真实税费 + 0.2% 双边滑点 + 跌停锁死</text>
+  <text x="96" y="79" fill="#94a3b8" font-size="14" font-weight="500">开源基准版 (F1 + F3 + F4 + F6)  |  沪深主板非 ST · 真实税费 + 0.2% 双边滑点 + 跌停锁死</text>
 
   <!-- Top badge -->
   <rect x="1310" y="38" width="218" height="36" rx="18" fill="rgba(16,245,160,0.12)" stroke="rgba(16,245,160,0.45)" stroke-width="1.2"/>

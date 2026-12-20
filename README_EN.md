@@ -2,8 +2,7 @@
 
 Zero-dependency, public-data A-share **Dragon-Tiger List (龙虎榜) gap-up relay** screener and real-time call-auction monitor.
 
-- **No local database required** (no `stockdb`, no SQLite/DuckDB). Fetches directly from public EastMoney and Tencent Finance HTTP endpoints.
-- **No weekly trend regime filter** — pure baseline rule set with an optional `exclude_yizi_tzi` toggle for research and comparison.
+- **Public data sources only**: fetches directly from EastMoney and Tencent Finance HTTP endpoints.
 - **Pure Python standard library** (`dependencies = []`, Python 3.9+).
 
 [中文文档 (README.md)](./README.md)
@@ -12,7 +11,7 @@ Zero-dependency, public-data A-share **Dragon-Tiger List (龙虎榜) gap-up rela
 
 ![2-Year Backtest Performance](./assets/performance_2y.svg)
 
-| Mode (no weekly trend filter) | Trades | 2Y Win Rate | 2Y Net Return | Max Drawdown | 2025 | 2026 |
+| Mode | Trades | 2Y Win Rate | 2Y Net Return | Max Drawdown | 2025 | 2026 |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | **F1+F3+F4+F6 · Full-Pos (100%)** | 99 | **63.6%** | **+6,628.9%** (67.3x) | 36.8% | +471.2% (`66.7%`) | +1,074.7% (`60.8%`) |
 | **F1+F3+F4+F6 · Default Half (50%×2)** | 138 | **54.3%** | **+511.7%** (6.1x) | 35.6% | +146.3% (`56.9%`) | +145.2% (`52.1%`) |

@@ -11,7 +11,7 @@ from .screener import run_screener
 def main() -> None:
     parser = argparse.ArgumentParser(
         prog="lhb-gap-relay",
-        description="Public-data A-share Dragon-Tiger List gap-up relay screener & live monitor (no weekly trend filter).",
+        description="Public-data A-share Dragon-Tiger List gap-up relay screener & live monitor.",
     )
     sub = parser.add_subparsers(dest="cmd", required=True)
 

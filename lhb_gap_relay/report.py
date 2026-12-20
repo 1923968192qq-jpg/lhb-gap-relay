@@ -67,7 +67,7 @@ def build_html_report(payload: dict, out_path: str) -> None:
 <body>
 <div class="wrap">
   <h1>LHB Gap Relay · Pre-market Watchlist (Public Data Edition)</h1>
-  <div class="meta">Signal Date (T-1): <b>{payload.get('signal_date', '')}</b> | Generated: {payload.get('generated_at', '')} | No weekly trend filter</div>
+  <div class="meta">Signal Date (T-1): <b>{payload.get('signal_date', '')}</b> | Generated: {payload.get('generated_at', '')}</div>
   <div class="box">
     <h2>Qualifying Candidates ({len(wl)})</h2>
     <table>

@@ -7,7 +7,7 @@ import os
 from typing import Any, Dict
 
 DEFAULT_CONFIG: Dict[str, Any] = {
-    "strategy_name": "lhb-gap-relay (no-weekly-trend, public-data edition)",
+    "strategy_name": "lhb-gap-relay (public-data edition)",
     "max_positions": 2,
     "max_new_per_day": 1,
     "position_weight": 0.5,
